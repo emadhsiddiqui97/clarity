@@ -1,7 +1,7 @@
 {
   "name": "clarity",
   "private": true,
-  "version": "0.7.7",
+  "version": "0.7.8",
   "repository": "https://github.com/microsoft/clarity.git",
   "author": "Sarvesh Nagpal <sarveshn@microsoft.com>",
   "license": "MIT",
@@ -12,15 +12,17 @@
   },
   "scripts": {
     "version": "npx lerna version",
-    "build": "npx lerna run build --stream",
-    "build:js": "yarn workspace clarity-js build",
-    "build:decode": "yarn workspace clarity-decode build",
-    "build:visualize": "yarn workspace clarity-visualize build",
-    "build:devtools": "yarn workspace clarity-devtools build",
+    "build": "node init && npx lerna run build --stream",
+    "build:js": "node init && yarn workspace clarity-js build",
+    "build:decode": "node init && yarn workspace clarity-decode build",
+    "build:visualize": "node init && yarn workspace clarity-visualize build",
+    "build:devtools": "node init && yarn workspace clarity-devtools build",
     "test": "yarn workspace clarity-js test"
   },
   "devDependencies": {
+    "dotenv": "^8.2.0",
     "lerna": "^6.4.1",
+    "node-fetch": "^3.3.2",
     "parse-url": "^8.1.0"
   },
   "resolutions": {

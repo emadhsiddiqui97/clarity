@@ -1,6 +1,6 @@
 {
   "name": "clarity-devtools",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "private": true,
   "description": "Adds Clarity debugging support to browser devtools",
   "author": "Microsoft Corp.",
@@ -24,9 +24,9 @@
     "url": "https://github.com/Microsoft/clarity/issues"
   },
   "dependencies": {
-    "clarity-decode": "^0.7.7",
-    "clarity-js": "^0.7.7",
-    "clarity-visualize": "^0.7.7"
+    "clarity-decode": "^0.7.8",
+    "clarity-js": "^0.7.8",
+    "clarity-visualize": "^0.7.8"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^15.0.0",
@@ -45,9 +45,9 @@
     "typescript": "^4.3.5"
   },
   "scripts": {
-    "build": "yarn build:clean && yarn build:main",
-    "build:main": "rollup -c rollup.config.ts --configPlugin @rollup/plugin-typescript",
-    "build:clean": "del-cli extension/*",
+    "build": "node init && yarn build:clean && yarn build:main",
+    "build:main": "node init && rollup -c rollup.config.ts --configPlugin @rollup/plugin-typescript",
+    "build:clean": "node init && del-cli extension/*",
     "tslint": "tslint --project ./",
     "tslint:fix": "tslint --fix --project ./ --force"
   },
