@@ -1,6 +1,6 @@
 {
   "name": "clarity-js",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "An analytics library that uses web page interactions to generate aggregated insights",
   "author": "Microsoft Corp.",
   "license": "MIT",
@@ -8,6 +8,7 @@
   "module": "build/clarity.module.js",
   "unpkg": "build/clarity.min.js",
   "insight": "build/clarity.insight.js",
+  "performance": "build/clarity.performance.js",
   "types": "types/index.d.ts",
   "keywords": [
     "clarity",
@@ -48,9 +49,9 @@
     "typescript": "^4.3.5"
   },
   "scripts": {
-    "build": "yarn build:clean && yarn build:main",
-    "build:main": "rollup -c rollup.config.ts --configPlugin @rollup/plugin-typescript",
-    "build:clean": "del-cli build/*",
+    "build": "node init && yarn build:clean && yarn build:main",
+    "build:main": "node init && rollup -c rollup.config.ts --configPlugin @rollup/plugin-typescript",
+    "build:clean": "node init && del-cli build/*",
     "test": "ts-mocha -p test/tsconfig.test.json test/**/*.test.ts",
     "tslint": "tslint --project ./",
     "tslint:fix": "tslint --fix --project ./ --force"
